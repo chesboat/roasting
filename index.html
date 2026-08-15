@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16110d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Roast Coach">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Fresh Roast Coach</title>
+<style>
+:root{
+  --bg:#110d0a;--panel:#1b1510;--panel2:#241b14;--line:#382a20;
+  --text:#fff7ed;--muted:#bba995;--accent:#e59a50;--accent2:#ffd09b;
+  --green:#76d399;--red:#ff8d83;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:linear-gradient(180deg,#100c09,#18110c);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Rounded",system-ui,sans-serif}
+body{min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}
+.top{padding:16px 2px 12px}
+h1{font-size:25px;margin:0 0 3px;letter-spacing:-.4px}.sub{font-size:13px;color:var(--muted)}
+.card{background:rgba(27,21,16,.96);border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:0 14px 35px #0005}
+label,.label{font-size:12px;color:var(--muted)}
+select{width:100%;margin-top:7px;padding:13px;border-radius:14px;background:#120e0b;color:var(--text);border:1px solid var(--line);font:inherit}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:9px}
+.metric{padding:13px}.metric .n{font-size:26px;font-weight:900;margin-top:4px;letter-spacing:-1px}
+.hero{margin-top:9px;padding:18px}.phase{color:var(--accent2);font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.setting{font-size:50px;font-weight:950;letter-spacing:-2px;margin:8px 0 7px}.note{color:var(--muted);line-height:1.4}
+.next{margin-top:14px;background:var(--panel2);padding:12px;border-radius:14px}.next strong{color:var(--accent2)}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+button{min-height:50px;border-radius:15px;border:1px solid var(--line);background:#221912;color:var(--text);font:inherit;font-weight:850;padding:11px}
+button.primary{background:var(--accent);color:#2c1708;border:none}.fc{grid-column:1/-1;background:#183b27;border-color:#2f6644;color:#e8fff0;font-size:17px}
+button.drop{background:#49221f;border-color:#74362f;color:#ffe2df}
+button:disabled{opacity:.4}
+.status{display:none;margin-top:10px;padding:12px;border-radius:14px;background:#392815;border:1px solid #745127;color:#ffe7be;font-weight:700}
+.timeline{margin-top:9px}.head{display:flex;justify-content:space-between;align-items:center}.pill{font-size:11px;padding:6px 9px;border-radius:999px;background:#2a2018;color:var(--accent2);font-weight:850}
+.row{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #2d231b}.row:last-child{border:0}
+.time{width:52px;color:var(--accent2);font-weight:850}.r{flex:1}.title{font-weight:850}.small{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.active{background:#2a2018;border-radius:12px;padding:10px;margin:0 -5px}
+.detail{margin-top:9px}.detail .row{align-items:center}
+.footer{color:var(--muted);font-size:12px;line-height:1.45;margin:13px 3px}
+@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:1/-1}.setting{font-size:46px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Fresh Roast Coach</h1>
+    <div class="sub">SR800 + extension · 225 g · absolute-time roast clock</div>
+  </div>
+
+  <div class="card">
+    <div class="label">Coffee profile</div>
+    <select id="profile">
+      <option value="ethiopia">Ethiopian Natural · Light–Medium</option>
+      <option value="kenya">Kenya Nyeri · City–City+</option>
+      <option value="brazil">Brazil Natural · Dolce-style</option>
+    </select>
+  </div>
+
+  <div class="metrics">
+    <div class="card metric"><div class="label">Roast time</div><div class="n" id="elapsed">00:00</div></div>
+    <div class="card metric"><div class="label">Current</div><div class="n" id="current">F9/P3</div></div>
+    <div class="card metric"><div class="label">Next</div><div class="n" id="countdown">01:30</div></div>
+  </div>
+
+  <div class="card hero">
+    <div class="phase" id="phase">Ready</div>
+    <div class="setting" id="setting">F9 / P3</div>
+    <div class="note" id="note">Establish controlled circulation.</div>
+    <div class="next"><strong>Next:</strong> <span id="nextText">F8 / P6 at 01:30</span></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="buttons">
+    <button id="start" class="primary">Start Roast</button>
+    <button id="pause">Pause</button>
+    <button id="fc" class="fc">🔥 MARK FIRST CRACK</button>
+    <button id="drop" class="drop">Drop Roast</button>
+    <button id="reset">Reset</button>
+  </div>
+
+  <div class="card timeline">
+    <div class="head"><strong>Profile timeline</strong><span id="target" class="pill">Light–Medium</span></div>
+    <div id="rows"></div>
+  </div>
+
+  <div class="card detail">
+    <div class="row"><div class="time">FC</div><div class="r"><div class="title" id="fcTime">Not marked</div><div class="small">Use sustained first crack, not one isolated pop.</div></div></div>
+    <div class="row"><div class="time">DEV</div><div class="r"><div class="title" id="devTime">—</div><div class="small" id="devHint">Development starts when you mark first crack.</div></div></div>
+    <div class="row"><div class="time">DROP</div><div class="r"><div class="title" id="dropTime">Not dropped</div><div class="small">Roast state is saved locally on this device.</div></div></div>
+  </div>
+
+  <div class="footer">
+    You can leave this app and browse your phone. When you return, the timer recalculates from the actual start timestamp and catches up immediately. iOS still does not guarantee audible web alerts while the app is fully suspended in the background.
+  </div>
+</div>
+
+<script>
+const profiles={
+ethiopia:{target:"Light–Medium",dev:[45,60],steps:[
+{t:0,f:9,p:3,title:"Charge",note:"Establish controlled circulation."},
+{t:90,f:8,p:6,title:"Drying",note:"Move through drying; watch bean movement."},
+{t:240,f:6,p:7,title:"Maillard",note:"Build sweetness without dragging the roast."},
+{t:390,f:6,p:8,title:"Approach first crack",note:"Maintain momentum into sustained first crack."}
+],fc:{f:6,p:7,note:"Short development. Aim ~45–60 sec after sustained FC."}},
+kenya:{target:"City–City+",dev:[55,75],steps:[
+{t:0,f:9,p:3,title:"Charge",note:"Establish controlled circulation."},
+{t:90,f:8,p:6,title:"Drying",note:"Target yellow around 3:45–4:15."},
+{t:240,f:6,p:7,title:"Maillard",note:"Build sweetness to balance Kenyan acidity."},
+{t:360,f:6,p:8,title:"Approach first crack",note:"Drive steadily into sustained first crack."}
+],fc:{f:6,p:7,note:"Baseline ~60 sec development for juicy City–City+."}},
+brazil:{target:"Dolce-style",dev:[120,180],steps:[
+{t:0,f:9,p:3,title:"Charge",note:"Establish movement without launching beans high."},
+{t:90,f:8,p:6,title:"Drying",note:"Move decisively through drying."},
+{t:240,f:6,p:8,title:"Maillard",note:"Build chocolate and caramel depth."},
+{t:390,f:5,p:9,title:"Approach first crack",note:"High energy; adjust fan only enough for healthy circulation."}
+],fc:{f:5,p:9,note:"Maintain momentum; finish by color/aroma near second crack."}}
+};
+
+const $=id=>document.getElementById(id);
+let state;
+try{state=JSON.parse(localStorage.getItem("roastCoachState"))}catch(e){}
+if(!state) state={profile:"ethiopia",running:false,start:null,paused:0,fc:null,drop:null,alertStep:-1};
+
+function save(){localStorage.setItem("roastCoachState",JSON.stringify(state))}
+function prof(){return profiles[state.profile]}
+function elapsed(){return state.running&&state.start ? Math.max(0,(Date.now()-state.start)/1000) : (state.paused||0)}
+function fmt(x){if(x==null)return"—";x=Math.max(0,Math.round(x));return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
+function stepIndex(t){let out=0;prof().steps.forEach((s,i)=>{if(t>=s.t)out=i});return out}
+function alertUser(msg){
+  $("status").textContent=msg;$("status").style.display="block";
+  try{navigator.vibrate?.([100,60,100])}catch(e){}
+  try{let A=window.AudioContext||window.webkitAudioContext,c=new A(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=900;g.gain.value=.07;o.start();o.stop(c.currentTime+.22)}catch(e){}
+}
+function rows(t){
+  $("rows").innerHTML="";
+  prof().steps.forEach((s,i)=>{
+    const d=document.createElement("div");
+    d.className="row"+(state.fc==null&&i===stepIndex(t)?" active":"");
+    d.innerHTML=`<div class="time">${fmt(s.t)}</div><div class="r"><div class="title">${s.title}</div><div class="small">F${s.f} / P${s.p} · ${s.note}</div></div>`;
+    $("rows").appendChild(d);
+  });
+}
+function render(){
+  const t=elapsed(),p=prof(),i=stepIndex(t),s=p.steps[i],n=p.steps.find(x=>x.t>t);
+  $("profile").value=state.profile;$("elapsed").textContent=fmt(t);$("target").textContent=p.target;
+  if(state.fc!=null){
+    const d=Math.max(0,t-state.fc),a=p.fc;
+    $("phase").textContent="Development";$("setting").textContent=`F${a.f} / P${a.p}`;$("current").textContent=`F${a.f}/P${a.p}`;$("note").textContent=a.note;$("devTime").textContent=fmt(d);
+    if(state.profile==="brazil"){
+      $("countdown").textContent=fmt(d);$("nextText").textContent="Watch color/aroma and approach to second crack";
+    }else if(d<p.dev[0]){
+      $("countdown").textContent=fmt(p.dev[0]-d);$("nextText").textContent=`Drop window opens at FC + ${p.dev[0]} sec`;
+    }else if(d<=p.dev[1]){
+      $("countdown").textContent="DROP";$("nextText").textContent=`Drop window open · ${p.dev[0]}–${p.dev[1]} sec`;
+    }else{
+      $("countdown").textContent="LATE";$("nextText").textContent="Past target development window";
+    }
+  }else{
+    $("phase").textContent=state.running?s.title:"Ready";$("setting").textContent=`F${s.f} / P${s.p}`;$("current").textContent=`F${s.f}/P${s.p}`;$("note").textContent=s.note;$("devTime").textContent="—";
+    if(n){$("countdown").textContent=fmt(n.t-t);$("nextText").textContent=`F${n.f} / P${n.p} at ${fmt(n.t)}`}
+    else{$("countdown").textContent="FC";$("nextText").textContent="Mark sustained first crack"}
+  }
+  $("fcTime").textContent=state.fc==null?"Not marked":fmt(state.fc);
+  $("dropTime").textContent=state.drop==null?"Not dropped":fmt(state.drop);
+  $("start").disabled=state.running;$("pause").disabled=!state.running;$("start").textContent=state.running?"Running…":t>0?"Resume Roast":"Start Roast";
+  rows(t);
+  if(state.running&&state.fc==null){
+    const si=stepIndex(t);
+    if(si!==state.alertStep&&t>1){state.alertStep=si;save();const q=p.steps[si];alertUser(`NOW: F${q.f} / P${q.p} — ${q.title}`)}
+  }
+}
+
+$("profile").addEventListener("change",e=>{
+  if(elapsed()>0&&!confirm("Switch profile and reset the current roast?")){e.target.value=state.profile;return}
+  state={profile:e.target.value,running:false,start:null,paused:0,fc:null,drop:null,alertStep:-1};save();render()
+});
+$("start").addEventListener("click",async()=>{
+  state.start=Date.now()-(state.paused||0)*1000;state.running=true;state.drop=null;save();
+  try{await navigator.wakeLock?.request("screen")}catch(e){}
+  alertUser("Roast started. Timer is anchored to the actual start time.");render()
+});
+$("pause").addEventListener("click",()=>{state.paused=elapsed();state.running=false;state.start=null;save();render()});
+$("fc").addEventListener("click",()=>{state.fc=elapsed();save();alertUser(`First crack marked at ${fmt(state.fc)}.`);render()});
+$("drop").addEventListener("click",()=>{state.drop=elapsed();state.paused=state.drop;state.running=false;state.start=null;save();alertUser(`Roast dropped at ${fmt(state.drop)}.`);render()});
+$("reset").addEventListener("click",()=>{if(confirm("Reset current roast?")){const k=state.profile;state={profile:k,running:false,start:null,paused:0,fc:null,drop:null,alertStep:-1};save();$("status").style.display="none";render()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();if(state.running)alertUser("Timer caught up from the original roast start.")}});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}
+setInterval(render,250);render();
+</script>
+</body>
+</html>
