@@ -1,0 +1,174 @@
+{
+  "ethiopia": {
+    "name": "Ethiopian Natural \u00b7 Light\u2013Medium",
+    "target": "Light\u2013Medium",
+    "dev": [
+      45,
+      60
+    ],
+    "steps": [
+      {
+        "t": 0,
+        "f": 9,
+        "p": 3,
+        "title": "Charge",
+        "note": "Establish controlled circulation."
+      },
+      {
+        "t": 90,
+        "f": 8,
+        "p": 6,
+        "title": "Drying",
+        "note": "Move through drying; watch bean movement."
+      },
+      {
+        "t": 240,
+        "f": 6,
+        "p": 7,
+        "title": "Maillard",
+        "note": "Build sweetness without dragging the roast."
+      },
+      {
+        "t": 390,
+        "f": 6,
+        "p": 8,
+        "title": "Approach first crack",
+        "note": "Maintain momentum into sustained first crack."
+      }
+    ],
+    "fc": {
+      "f": 6,
+      "p": 7,
+      "note": "Short development. Aim ~45\u201360 sec after sustained FC."
+    }
+  },
+  "ethiopiaEspresso": {
+    "name": "Ethiopian Natural \u00b7 Espresso Medium",
+    "target": "Espresso Medium",
+    "dev": [
+      75,
+      90
+    ],
+    "steps": [
+      {
+        "t": 0,
+        "f": 9,
+        "p": 3,
+        "title": "Charge",
+        "note": "Gentle start; establish controlled circulation."
+      },
+      {
+        "t": 90,
+        "f": 8,
+        "p": 6,
+        "title": "Drying",
+        "note": "Move steadily through drying."
+      },
+      {
+        "t": 240,
+        "f": 6,
+        "p": 7,
+        "title": "Maillard",
+        "note": "Build sweetness and body while keeping fruit character."
+      },
+      {
+        "t": 375,
+        "f": 6,
+        "p": 8,
+        "title": "Approach first crack",
+        "note": "Push firmly into sustained first crack."
+      }
+    ],
+    "fc": {
+      "f": 6,
+      "p": 7,
+      "note": "Espresso development: target about 1:15\u20131:30 after sustained first crack. Start with 1:20."
+    }
+  },
+  "kenya": {
+    "name": "Kenya Nyeri \u00b7 City\u2013City+",
+    "target": "City\u2013City+",
+    "dev": [
+      55,
+      75
+    ],
+    "steps": [
+      {
+        "t": 0,
+        "f": 9,
+        "p": 3,
+        "title": "Charge",
+        "note": "Establish controlled circulation."
+      },
+      {
+        "t": 90,
+        "f": 8,
+        "p": 6,
+        "title": "Drying",
+        "note": "Target yellow around 3:45\u20134:15."
+      },
+      {
+        "t": 240,
+        "f": 6,
+        "p": 7,
+        "title": "Maillard",
+        "note": "Build sweetness to balance Kenyan acidity."
+      },
+      {
+        "t": 360,
+        "f": 6,
+        "p": 8,
+        "title": "Approach first crack",
+        "note": "Drive steadily into sustained first crack."
+      }
+    ],
+    "fc": {
+      "f": 6,
+      "p": 7,
+      "note": "Baseline ~60 sec development for juicy City\u2013City+."
+    }
+  },
+  "brazil": {
+    "name": "Brazil Natural \u00b7 Dolce-style",
+    "target": "Dolce-style",
+    "dev": [
+      120,
+      180
+    ],
+    "steps": [
+      {
+        "t": 0,
+        "f": 9,
+        "p": 3,
+        "title": "Charge",
+        "note": "Establish movement without launching beans high."
+      },
+      {
+        "t": 90,
+        "f": 8,
+        "p": 6,
+        "title": "Drying",
+        "note": "Move decisively through drying."
+      },
+      {
+        "t": 240,
+        "f": 6,
+        "p": 8,
+        "title": "Maillard",
+        "note": "Build chocolate and caramel depth."
+      },
+      {
+        "t": 390,
+        "f": 5,
+        "p": 9,
+        "title": "Approach first crack",
+        "note": "High energy; adjust fan only enough for healthy circulation."
+      }
+    ],
+    "fc": {
+      "f": 5,
+      "p": 9,
+      "note": "Maintain momentum; finish by color/aroma near second crack."
+    }
+  }
+}

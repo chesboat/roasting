@@ -55,11 +55,7 @@ button:disabled{opacity:.4}
 
   <div class="card">
     <div class="label">Coffee profile</div>
-    <select id="profile">
-      <option value="ethiopia">Ethiopian Natural · Light–Medium</option>
-      <option value="kenya">Kenya Nyeri · City–City+</option>
-      <option value="brazil">Brazil Natural · Dolce-style</option>
-    </select>
+    <select id="profile"><option>Loading profiles…</option></select>
   </div>
 
   <div class="metrics">
@@ -101,26 +97,7 @@ button:disabled{opacity:.4}
 </div>
 
 <script>
-const profiles={
-ethiopia:{target:"Light–Medium",dev:[45,60],steps:[
-{t:0,f:9,p:3,title:"Charge",note:"Establish controlled circulation."},
-{t:90,f:8,p:6,title:"Drying",note:"Move through drying; watch bean movement."},
-{t:240,f:6,p:7,title:"Maillard",note:"Build sweetness without dragging the roast."},
-{t:390,f:6,p:8,title:"Approach first crack",note:"Maintain momentum into sustained first crack."}
-],fc:{f:6,p:7,note:"Short development. Aim ~45–60 sec after sustained FC."}},
-kenya:{target:"City–City+",dev:[55,75],steps:[
-{t:0,f:9,p:3,title:"Charge",note:"Establish controlled circulation."},
-{t:90,f:8,p:6,title:"Drying",note:"Target yellow around 3:45–4:15."},
-{t:240,f:6,p:7,title:"Maillard",note:"Build sweetness to balance Kenyan acidity."},
-{t:360,f:6,p:8,title:"Approach first crack",note:"Drive steadily into sustained first crack."}
-],fc:{f:6,p:7,note:"Baseline ~60 sec development for juicy City–City+."}},
-brazil:{target:"Dolce-style",dev:[120,180],steps:[
-{t:0,f:9,p:3,title:"Charge",note:"Establish movement without launching beans high."},
-{t:90,f:8,p:6,title:"Drying",note:"Move decisively through drying."},
-{t:240,f:6,p:8,title:"Maillard",note:"Build chocolate and caramel depth."},
-{t:390,f:5,p:9,title:"Approach first crack",note:"High energy; adjust fan only enough for healthy circulation."}
-],fc:{f:5,p:9,note:"Maintain momentum; finish by color/aroma near second crack."}}
-};
+let profiles={};
 
 const $=id=>document.getElementById(id);
 let state;
@@ -191,7 +168,24 @@ $("drop").addEventListener("click",()=>{state.drop=elapsed();state.paused=state.
 $("reset").addEventListener("click",()=>{if(confirm("Reset current roast?")){const k=state.profile;state={profile:k,running:false,start:null,paused:0,fc:null,drop:null,alertStep:-1};save();$("status").style.display="none";render()}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();if(state.running)alertUser("Timer caught up from the original roast start.")}});
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}
-setInterval(render,250);render();
+async function init(){
+  try{
+    const res=await fetch("/profiles.json",{cache:"no-store"});
+    if(!res.ok) throw new Error("Profile load failed");
+    profiles=await res.json();
+    $("profile").innerHTML="";
+    Object.entries(profiles).forEach(([key,value])=>{
+      const o=document.createElement("option");o.value=key;o.textContent=value.name||key;$("profile").appendChild(o);
+    });
+    if(!profiles[state.profile]) state.profile=Object.keys(profiles)[0];
+    save();render();setInterval(render,250);
+  }catch(err){
+    $("profile").innerHTML="<option>Profile load error</option>";
+    $("status").textContent="Could not load profiles.json.";
+    $("status").style.display="block";
+  }
+}
+init();
 </script>
 </body>
 </html>

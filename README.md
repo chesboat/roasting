@@ -1,18 +1,9 @@
 # Fresh Roast Coach
 
-Static PWA for Vercel.
+All roast recipes are now stored in `profiles.json`.
 
-## Deploy to Vercel
-1. Put these files in a GitHub repository.
-2. In Vercel, choose **Add New → Project**.
-3. Import the repository.
-4. Framework preset: **Other**.
-5. Leave Build Command empty.
-6. Leave Output Directory empty.
-7. Deploy.
+For normal profile additions or tweaks, edit only `profiles.json` and commit it. The app automatically reads the file and builds the profile picker.
 
-After deployment, open the Vercel URL in Safari on iPhone.
-Use Share → Add to Home Screen for an app-like experience.
+`t` and `dev` values are seconds. Each step defines its fan (`f`) and power (`p`) setting.
 
-The roast timer uses an absolute timestamp, so it catches up correctly after the app has been backgrounded.
-iOS does not guarantee audible web alerts while the PWA is suspended.
+Deploy as a static Vercel project. No build command is required.
