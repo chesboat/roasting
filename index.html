@@ -50,7 +50,7 @@ button:disabled{opacity:.4}
 <div class="wrap">
   <div class="top">
     <h1>Fresh Roast Coach</h1>
-    <div class="sub">SR800 + extension · 225 g · absolute-time roast clock</div>
+    <div class="sub">SR800 + extension · 225 g · absolute-time roast clock · v4</div>
   </div>
 
   <div class="card">
@@ -170,7 +170,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}
 async function init(){
   try{
-    const res=await fetch("/profiles.json",{cache:"no-store"});
+    const res=await fetch("/profiles.json?v=4",{cache:"no-store"});
     if(!res.ok) throw new Error("Profile load failed");
     profiles=await res.json();
     $("profile").innerHTML="";

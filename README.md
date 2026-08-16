@@ -1,9 +1,13 @@
-# Fresh Roast Coach
+# Fresh Roast Coach v4
 
-All roast recipes are now stored in `profiles.json`.
+Profiles live in `profiles.json`.
 
-For normal profile additions or tweaks, edit only `profiles.json` and commit it. The app automatically reads the file and builds the profile picker.
+Important: v4 fixes stale profile caching in the PWA. `profiles.json` is now fetched network-first so newly committed roast profiles show up after deployment.
 
-`t` and `dev` values are seconds. Each step defines its fan (`f`) and power (`p`) setting.
+Current profiles include:
+- Ethiopian Natural · Light–Medium
+- Ethiopian Natural · Espresso Medium
+- Kenya Nyeri · City–City+
+- Brazil Natural · Dolce-style
 
-Deploy as a static Vercel project. No build command is required.
+For normal profile updates, edit only `profiles.json`, commit, and let Vercel redeploy.
